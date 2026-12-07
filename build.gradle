@@ -24,6 +24,10 @@ repositories {
     mavenCentral()
 }
 
+// Keep every REST Assured module (incl. transitive rest-assured-common) on 4.5.1;
+// otherwise Boot's BOM pins the transitive ones to an older version (NoSuchMethodError in tests).
+ext['rest-assured.version'] = '4.5.1'
+
 configurations {
     compileOnly {
         extendsFrom annotationProcessor
